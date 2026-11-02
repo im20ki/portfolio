@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Portfolio</title>
+  <title>IM20KI | Web Designer &amp; Web Publisher</title>
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
@@ -13,10 +13,36 @@
   <link rel="stylesheet" href="assets/css/mobile.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
+  
+  <style>
+    .dev-version-tag {
+      position: fixed;
+      right: 12px;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 9999;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: rgba(115, 115, 115, 0.45);
+      font: 400 10px/1.3 Arial, sans-serif;
+      letter-spacing: 0.025em;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    @media (max-width: 768px) {
+      .dev-version-tag { display: none !important; }
+    }
+    .dev-version-tag[hidden] { display: none !important; }
+  </style>
+
   <link rel="icon" href="data:,">
 </head>
 
 <body>
+
+  
+  <span class="dev-version-tag" aria-label="포트폴리오 V2 개발 버전">V2 · build 032</span>
+
 
   <header class="site-header">
     <h1 class="logo">IM20KI</h1>
@@ -38,12 +64,12 @@
       </div>
 
       <div class="hero-content cyber-ui">
-        <span class="hero-eyebrow">Frontend Developer</span>
+        <span class="hero-eyebrow">Web Designer &amp; Web Publisher</span>
 
         <h1 class="hero-title">
-          BUILDING<br>
-          INTELLIGENT<br>
-          WEB
+          DESIGNING<br>
+          &amp; BUILDING<br>
+          THE WEB
         </h1>
 
         <span class="hero-divider"></span>
@@ -57,11 +83,11 @@
         <div class="about-text reveal">
           <h2>About Me</h2>
           <p class="about-lead">
-            빠르게 변화하는 시대 속에서, 저는 흐름을 읽고 한발 앞서 성장합니다.
+            브랜드 디자인부터 웹사이트 구축까지, 다양한 실무 프로젝트를 수행해 왔습니다.
           </p>
           <p class="about-desc">
-            지속적인 학습과 경험으로 변화에 유연하게 대응하며, 더 나은 가치를 만들어갑니다.<br class="pc-br">
-            함께할 기회가 주어진다면, 책임감과 실행력으로 결과를 증명하겠습니다.
+            디자인의 완성도뿐 아니라 사용성과 실제 운영 환경을 함께 고려합니다.<br class="pc-br">
+            기획 의도를 실제 화면으로 구현하며, 디자인과 웹 퍼블리싱을 직접 수행하는 웹디자이너입니다.
           </p>
         </div>
 
@@ -69,51 +95,56 @@
           <div class="meta-card">
             <h3>Skills</h3>
 
-            <ul class="skill-list">
-              <li><i class="fa-brands fa-html5"></i><span>HTML / HTML5</span></li>
-              <li><i class="fa-brands fa-css3-alt"></i><span>CSS3</span></li>
-              <li><i class="fa-brands fa-js"></i><span>JavaScript</span></li>
-
-              <li><i class="fa-brands fa-java"></i><span>Java</span></li>
-              <li><i class="fa-solid fa-laptop-code"></i><span>Eclipse</span></li>
-              <li><i class="fa-solid fa-database"></i><span>Oracle</span></li>
-              <li><i class="fa-solid fa-database"></i><span>SQL</span></li>
-
-              <li><i class="fa-brands fa-adobe"></i><span>Adobe Illustrator</span></li>
-              <li><i class="fa-brands fa-adobe"></i><span>Adobe Photoshop</span></li>
-
-              <li><i class="fa-solid fa-store"></i><span>Cafe24</span></li>
-
-              <li><i class="fa-solid fa-certificate"></i><span>GTQ 자격</span></li>
-              <li><i class="fa-solid fa-certificate"></i><span>웹디자인기능사 자격</span></li>
-
-              <li><i class="fa-solid fa-bolt"></i><span>Flash</span></li>
-              <li><i class="fa-solid fa-code"></i><span>ActionScript</span></li>
-            </ul>
+            <div class="skill-groups">
+              <div class="skill-group">
+                <h4>DESIGN</h4>
+                <p>Adobe Photoshop · Adobe Illustrator</p>
+              </div>
+              <div class="skill-group">
+                <h4>WEB PUBLISHING</h4>
+                <p>HTML5 · CSS3 · JavaScript</p>
+              </div>
+              <div class="skill-group">
+                <h4>PLATFORMS</h4>
+                <p>Cafe24 · Imweb</p>
+              </div>
+              <div class="skill-group">
+                <h4>VERSION CONTROL</h4>
+                <p>Git · GitHub</p>
+              </div>
+              <div class="skill-group">
+                <h4>DEVELOPMENT EXPERIENCE</h4>
+                <p>Java · Oracle · SQL · Eclipse</p>
+              </div>
+              <div class="skill-group">
+                <h4>CERTIFICATIONS</h4>
+                <p>GTQ · 웹디자인기능사</p>
+              </div>
+            </div>
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- PROJECT 01 -->
+    
     <section class="scene project-sticky">
 
       <div class="project-text-area">
         <div class="step">
           <h3>프로젝트 소개</h3>
           <p class="project-desc">
-            배우 박준면과 협업하여 '박준면의 김치이야기' 브랜드를 론칭하고<br class="pc-br">
-            온라인 커머스 시장에 안착시킨 실판매 프로젝트입니다.
+            배우 박준면과 협업한 '박준면의 김치이야기' 브랜드의 기획부터 디자인,<br class="pc-br">
+            자사몰 구축 및 온라인 판매 운영까지 참여한 프로젝트입니다.
           </p>
         </div>
 
         <div class="step">
           <h3>기획 및 전략 수립</h3>
           <p>
-            PROBLEM : 저가 경쟁이 치열한 기존 김치 시장의 레드오션.<br class="pc-br">
-            SOLUTION : "김치도 선물이다"라는 프리미엄 슬로건 기획 및 고급 패키지 디자인과 자사몰 구축.<br class="pc-br">
-            RESULT : 온라인 시장 안착 및 홈쇼핑 다수 완판 기록.
+            PROBLEM : 가격 경쟁이 치열한 김치 시장에서 차별화된 브랜드 이미지 필요.<br class="pc-br">
+            SOLUTION : "김치도 선물이다" 슬로건을 바탕으로 프리미엄 패키지 디자인 및 자사몰 구축.<br class="pc-br">
+            RESULT : 브랜드 아이덴티티 구축 및 자사몰·온라인 판매 채널 운영.
           </p>
         </div>
 
@@ -127,13 +158,13 @@
         <div class="step">
           <h3>운영 및 성과 관리</h3>
           <p>
-            주요 공중파 프로그램 및 영향력 있는 연예인·인플루언서 채널과의<br class="pc-br">
-            전략적 협업을 통해 브랜드 노출을 극대화했으며,<br class="pc-br">
-            롯데홈쇼핑 완판 성과를 창출하며 매출 성장에 기여했습니다.<br><br>
+            방송 프로그램 및 인플루언서 콘텐츠를 활용한 브랜드 홍보와<br class="pc-br">
+            판매 채널 운영을 진행했습니다.<br class="pc-br">
+            브랜드는 롯데홈쇼핑 방송에서 완판 사례를 기록했습니다.<br><br>
           </p>
           <h4>Work Scope</h4>
           <p>
-            [Planning] 브랜드 컨셉, 상품 라인업 구성 및 가격 책정, SNS 광고 대행사를 통한 마케팅 진행 및 관리.<br>
+            [Planning] 브랜드 콘셉트, 상품 라인업 구성 및 가격 책정, SNS 광고 대행사를 통한 마케팅 진행 및 관리.<br>
             [Design] 로고(BI) 디자인, 김치 박스 및 비닐 파우치 패키지 그래픽 디자인, 자사몰 UI/UX 및 상세페이지 디자인.<br>
             [Publishing] Cafe24 자사몰 프론트엔드 코딩 (HTML, CSS, JS) 및 반응형 웹 구현 단독 수행.<br>
             [Platform] 자사몰 구축 및 네이버 스마트스토어·쿠팡·아임웹 등 다채널 입점 및 판매 운영 관리.
@@ -144,66 +175,66 @@
       <div class="project-image-area">
         <div class="media">
           <div class="frame">
-            <img class="media-img" src="images/p1/001.jpg" data-caption="배우 박준면 프리미엄 김치 브랜드 '박준면의 김치이야기' 상품 상세 메인 디자인">
+            <img class="media-img" src="images/p1/001.jpg" data-caption="배우 박준면 프리미엄 김치 브랜드 '박준면의 김치이야기' 상품 상세 메인 디자인" alt="배우 박준면 프리미엄 김치 브랜드 '박준면의 김치이야기' 상품 상세 메인 디자인" decoding="async">
           </div>
         </div>
         <div class="media">
           <div class="frame">
-            <img class="media-img" src="images/p1/002.jpg" data-caption="'김치도 선물이다' 브랜드 슬로건 및 핵심 식재료를 활용한 비주얼 디자인">
+            <img class="media-img" src="images/p1/002.jpg" data-caption="'김치도 선물이다' 브랜드 슬로건 및 핵심 식재료를 활용한 비주얼 디자인" alt="'김치도 선물이다' 브랜드 슬로건 및 핵심 식재료를 활용한 비주얼 디자인" decoding="async">
           </div>
         </div>
         <div class="media">
           <div class="frame">
-            <img class="media-img" src="images/p1/003_01.jpg" data-caption="로고, 컬러, 서체를 정의한 스타일 가이드">
-            <img class="media-img" src="images/p1/003_02_01.jpg" data-caption="박스 패키지 그래픽 디지인, 설계 및 인쇄 도면">
-            <img class="media-img" src="images/p1/003_03_01.jpg" data-caption="비닐 패키지 그래픽 디자인">
-            <img class="media-img" src="images/p1/004.jpg" data-caption="디자인 소스 활용을 위한 모델 친필 사인 원본 스캔 및 디지털 가공">
+            <img class="media-img" src="images/p1/003_01.jpg" data-caption="로고, 컬러, 서체를 정의한 스타일 가이드" alt="로고, 컬러, 서체를 정의한 스타일 가이드" decoding="async">
+            <img class="media-img" src="images/p1/003_02_01.jpg" data-caption="박스 패키지 그래픽 디자인, 설계 및 인쇄 도면" alt="박스 패키지 그래픽 디자인, 설계 및 인쇄 도면" decoding="async">
+            <img class="media-img" src="images/p1/003_03_01.jpg" data-caption="비닐 패키지 그래픽 디자인" alt="비닐 패키지 그래픽 디자인" decoding="async">
+            <img class="media-img" src="images/p1/004.jpg" data-caption="디자인 소스 활용을 위한 모델 친필 사인 원본 스캔 및 디지털 가공" alt="디자인 소스 활용을 위한 모델 친필 사인 원본 스캔 및 디지털 가공" decoding="async">
           </div>
         </div>
 
         <div class="media youtube-grid">
           <div class="frame">
-            <iframe src="https://www.youtube.com/embed/xxn2PzgeA5w" title="YouTube video 1"
+            <iframe src="https://www.youtube.com/embed/xxn2PzgeA5w" title="JTBC 냉장고를 부탁해 - 박준면 김치 브랜드 노출 영상"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-              data-caption="JTBC 냉장고를 부탁해 since 2014_박준면 김치 노출_01" allowfullscreen></iframe>
+              data-caption="JTBC 냉장고를 부탁해 - 박준면 김치 브랜드 노출" allowfullscreen loading="lazy"></iframe>
 
-            <iframe src="https://www.youtube.com/embed/GP0yH0uM-c0" title="YouTube video 2"
+            <iframe src="https://www.youtube.com/embed/GP0yH0uM-c0" title="MBC 전지적 참견 시점 - 박준면 김치 브랜드 노출 영상"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-              data-caption="MBC 전지적 참견 시점_박준면 김치 노출_02" allowfullscreen></iframe>
+              data-caption="MBC 전지적 참견 시점 - 박준면 김치 브랜드 노출" allowfullscreen loading="lazy"></iframe>
 
-            <iframe src="https://www.youtube.com/embed/yvcd9WCy8-M" title="YouTube video 3"
+            <iframe src="https://www.youtube.com/embed/yvcd9WCy8-M" title="tvN 언니네 산지직송 - 박준면 김치 브랜드 노출 영상"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-              data-caption="tvN 언니네 산지직송_박준면 김치 노출_03" allowfullscreen></iframe>
+              data-caption="tvN 언니네 산지직송 - 박준면 김치 브랜드 노출" allowfullscreen loading="lazy"></iframe>
 
-            <iframe src="https://www.youtube.com/embed/1AaXA5BfL-w" title="YouTube video 4"
+            <iframe src="https://www.youtube.com/embed/1AaXA5BfL-w" title="유튜브 덱스101 - 박준면 김치 브랜드 노출 영상"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-              data-caption="유튜브 채널 '덱스101'_박준면 김치 노출_04" allowfullscreen></iframe>
+              data-caption="유튜브 채널 '덱스101' - 박준면 김치 브랜드 노출" allowfullscreen loading="lazy"></iframe>
           </div>
         </div>
       </div>
       <div class="project-divider"></div>
     </section>
 
-    <!-- PROJECT 02 -->
+    
     <section class="scene project-sticky">
 
       <div class="project-text-area">
         <div class="step">
           <h3>프로젝트 소개</h3>
           <p>
-            연예기획사 및 유명 인플루언서와 협업하여<br class="pc-br">
-            다양한 브랜드의 상품을 콘텐츠 내에 효과적으로 노출시키는<br class="pc-br">
-            유튜브 PPL 및 콘텐츠 광고 대행 프로젝트를 수행했습니다.
+            연예기획사 및 콘텐츠 제작자와 협업하여<br class="pc-br">
+            유튜브 콘텐츠에 활용되는 PPL 광고물을 기획·제작하고,<br class="pc-br">
+            채널별 광고 운영에 참여한 프로젝트입니다.
           </p>
         </div>
         <div class="step">
           <h3>기획 및 전략 수립</h3>
           <p>
-            시사 대담, 시트콤, 음악 프로그램 등<br class="pc-br">
-            각 채널의 고유한 성격과 스튜디오 환경을 분석하여 최적의 홍보 방식을 설정했습니다.<br class="pc-br">
-            특히 장시간 노출이 가능한 스튜디오 테이블 내 POP 배치와 출연진의 직접적인 제품 브리핑을 통해<br class="pc-br">
-            광고 메시지가 자연스럽게 전달되도록 기획했습니다.<br><br>
-            <a href="https://youtu.be/b1WAN4htgsA?t=923" class="portfolio-link" target="_blank">
+            시사, 시트콤, 음악 프로그램 등 콘텐츠의 특성과 촬영 환경을 고려해<br class="pc-br">
+            PPL 노출 방식을 기획했습니다.<br class="pc-br">
+            스튜디오 POP 배치와 출연진의 제품 소개를 활용해<br class="pc-br">
+            홍보 메시지가 자연스럽게 전달되도록 구성했습니다.<br><br>
+            <a href="https://youtu.be/b1WAN4htgsA?t=923" class="portfolio-link" target="_blank" rel="noopener noreferrer">
               ▶▶▶ 안졍하세요 다락음악회(EP.4) 보러가기
             </a>
           </p>
@@ -213,9 +244,9 @@
           <p>
             프로젝트에 필요한 비주얼 광고물을 직접 제작했습니다.<br class="pc-br">
             시트콤 ‘막무가내 패밀리’의 로고를 포함하여,<br class="pc-br">
-            영상 내 소품으로 배치되는 다양한 PPL 홍보 포스터와 화면 구성에 맞는 광고 그래픽 일체를 디자인했습니다.<br><br>
+            영상 내 소품으로 배치되는 다양한 PPL 홍보 포스터와 화면 구성에 맞는 광고 그래픽을 디자인했습니다.<br><br>
             <a href="https://www.youtube.com/watch?v=3pNFoXXLGeA&list=PLJMurW8SfuPJk8nrX4B2TmWbmLVeyInk4"
-              class="portfolio-link" target="_blank">
+              class="portfolio-link" target="_blank" rel="noopener noreferrer">
               ▶▶▶ 막무가내 패밀리 보러가기
             </a>
           </p>
@@ -223,20 +254,21 @@
         <div class="step">
           <h3>운영 및 성과 관리</h3>
           <p>
-            새날, 엠장기획, 안녕미미와동네사위 등 다수 채널 내 광고물 노출 및 광고 집행 현황을 관리했습니다.<br class="pc-br">
-            또한, 향후 상품 노출을 통한 매출 창출을 목적으로<br class="pc-br">
-            배우 지영산의 유튜브 채널 ‘지영산TV’를 직접 기획 및 구축하여 마케팅 기반을 마련했습니다.<br><br>
+            새날, 엠장기획, 안녕미미와동네사위 등 여러 유튜브 채널의<br class="pc-br">
+            광고물 노출 현황을 관리했습니다.<br class="pc-br">
+            또한 배우 지영산의 유튜브 채널 ‘지영산TV’를 직접 기획·구축하여<br class="pc-br">
+            상품 홍보를 위한 콘텐츠 운영 기반을 마련했습니다.<br><br>
           </p>
           <a href="https://www.youtube.com/@GeeYSTV"
-              class="portfolio-link" target="_blank">
+              class="portfolio-link" target="_blank" rel="noopener noreferrer">
               ▶▶▶ 지영산TV 보러가기
             </a>
           <br>
           <h4>Work Scope</h4>
           <p>
-            [Planning] 채널별 PPL 홍보 방식 기획, 유튜브 채널 '지영산TV' 채널 기획 및 마케팅 전략 수립.<br>
+            [Planning] 채널별 PPL 홍보 방식 기획, 유튜브 채널 '지영산TV' 기획 및 마케팅 전략 수립.<br>
             [Design] PPL 홍보 포스터 및 영상 내 배너 그래픽 디자인, 시트콤 로고 등 비주얼 광고물 제작.<br>
-            [MAnagemnet] 협업 채널별 광고물 노출 관리 및 자사 마케팅용 유튜브 채널 구축.
+            [Management] 협업 채널별 광고물 노출 관리 및 자사 마케팅용 유튜브 채널 구축.
           </p>
         </div>
         <div class="project-hover-caption"><span class="caption-text"></span></div>
@@ -244,78 +276,78 @@
       <div class="project-image-area">
         <div class="media">
           <div class="frame">
-            <img class="media-img" src="images/p2/001_01.jpg" data-caption="유튜브 채널 ‘Waaak!’ 안졍하세요 다락음악회(가수 볼빨간사춘기 안지영)_PPL 노출">
+            <img class="media-img" src="images/p2/001_01.jpg" data-caption="유튜브 채널 ‘Waaak!’ 안졍하세요 다락음악회(가수 볼빨간사춘기 안지영) - PPL 노출" alt="유튜브 채널 ‘Waaak!’ 안졍하세요 다락음악회(가수 볼빨간사춘기 안지영) - PPL 노출" decoding="async">
           </div>
         </div>
 
         <div class="media">
           <div class="frame">
-            <img class="media-img" src="images/p2/001_01.jpg" data-caption="유튜브 채널 ‘Waaak!’ 안졍하세요 다락음악회(가수 볼빨간사춘기 안지영)_PPL 노출">
-            <img class="media-img" src="images/p2/001_01_01.jpg" data-caption="에피소드 4회_PPL 노출">
-            <img class="media-img" src="images/p2/001_02.jpg" data-caption="튜브 채널 ‘Waaak!’ 안졍하세요 다락음악회(가수 볼빨간사춘기 안지영)_PPL 노출">
-            <img class="media-img" src="images/p2/001_02_01.jpg" data-caption="에피소드 8회_PPL 노출">
+            <img class="media-img" src="images/p2/001_01.jpg" data-caption="유튜브 채널 ‘Waaak!’ 안졍하세요 다락음악회(가수 볼빨간사춘기 안지영) - PPL 노출" alt="유튜브 채널 ‘Waaak!’ 안졍하세요 다락음악회(가수 볼빨간사춘기 안지영) - PPL 노출" decoding="async">
+            <img class="media-img" src="images/p2/001_01_01.jpg" data-caption="에피소드 4회 - PPL 노출" alt="에피소드 4회 - PPL 노출" decoding="async">
+            <img class="media-img" src="images/p2/001_02.jpg" data-caption="유튜브 채널 ‘Waaak!’ 안졍하세요 다락음악회(가수 볼빨간사춘기 안지영) - PPL 노출" alt="유튜브 채널 ‘Waaak!’ 안졍하세요 다락음악회(가수 볼빨간사춘기 안지영) - PPL 노출" decoding="async">
+            <img class="media-img" src="images/p2/001_02_01.jpg" data-caption="에피소드 8회 - PPL 노출" alt="에피소드 8회 - PPL 노출" decoding="async">
           </div>
         </div>
 
         <div class="media">
           <div class="frame">
-            <img class="media-img" src="images/p2/003_01.jpg" data-caption="유튜브 시트콤 ‘막무가내 패밀리’_메인 로고 적용">
+            <img class="media-img" src="images/p2/003_01.jpg" data-caption="유튜브 시트콤 ‘막무가내 패밀리’ - 메인 로고 적용" alt="유튜브 시트콤 ‘막무가내 패밀리’ - 메인 로고 적용" decoding="async">
             <img class="media-img" src="images/p2/003_01_01.jpg"
-              data-caption="유튜브 시트콤 ‘막무가내 패밀리’_메인 로고 디자인 시안">
-            <img class="media-img" src="images/p2/003_02.jpg" data-caption="유튜브 콘텐츠 내 광고 포스터 노출">
-            <img class="media-img" src="images/p2/003_02_01.jpg" data-caption="협찬 상품 '꽃게탕' 홍보용 광고 포스터 디자인">
-            <img class="media-img" src="images/p2/003_02_02.jpg" data-caption="협찬 상품 '해신탕' 홍보용 광고 포스터 디자인">
+              data-caption="유튜브 시트콤 ‘막무가내 패밀리’ - 메인 로고 디자인 시안" alt="유튜브 시트콤 ‘막무가내 패밀리’ - 메인 로고 디자인 시안" decoding="async">
+            <img class="media-img" src="images/p2/003_02.jpg" data-caption="유튜브 콘텐츠 내 광고 포스터 노출" alt="유튜브 콘텐츠 내 광고 포스터 노출" decoding="async">
+            <img class="media-img" src="images/p2/003_02_01.jpg" data-caption="협찬 상품 '꽃게탕' 홍보용 광고 포스터 디자인" alt="협찬 상품 '꽃게탕' 홍보용 광고 포스터 디자인" decoding="async">
+            <img class="media-img" src="images/p2/003_02_02.jpg" data-caption="협찬 상품 '해신탕' 홍보용 광고 포스터 디자인" alt="협찬 상품 '해신탕' 홍보용 광고 포스터 디자인" decoding="async">
           </div>
         </div>
 
         <div class="media">
           <div class="frame">
-            <img class="media-img" src="images/p2/004_01.jpg" data-caption="정치 시사 유튜브 채널 내 협찬 상품 홍보 POP 광고 노출">
-            <img class="media-img" src="images/p2/004_02.jpg" data-caption="POP 그래픽 제작">
+            <img class="media-img" src="images/p2/004_01.jpg" data-caption="정치 시사 유튜브 채널 내 협찬 상품 홍보 POP 광고 노출" alt="정치 시사 유튜브 채널 내 협찬 상품 홍보 POP 광고 노출" decoding="async">
+            <img class="media-img" src="images/p2/004_02.jpg" data-caption="POP 그래픽 제작" alt="POP 그래픽 제작" decoding="async">
           </div>
         </div>
       </div>
       <div class="project-divider"></div>
     </section>
 
-    <!-- PROJECT 03 -->
+    
     <section class="scene project-sticky">
 
       <div class="project-text-area">
         <div class="step">
           <h3>프로젝트 소개</h3>
           <p>
-            항공샷 촬영 전문 셀프 스튜디오 ‘Z포토존’의 브랜드 로고 디자인을 의뢰받아<br class="pc-br">
-            브랜딩의 기초를 구축한 프로젝트입니다.
+            항공샷 촬영 전문 셀프 스튜디오 ‘Z포토존’의 로고 디자인을 의뢰받아,<br class="pc-br">
+            브랜드 콘셉트를 시각적으로 표현한 워드마크를 제작했습니다.
           </p>
         </div>
         <div class="step">
           <h3>기획 및 전략 수립</h3>
           <p>
-            PROBLEM : 과열된 셀프 스튜디오 시장에서 차별화된 브랜드 아이덴티티 부족.<br class="pc-br">
-            SOLUTION : 스트릿 문화와 항공샷의 특성을 분석해 강력한 텍스트 기반의 'Z'워드마크 디자인 제안.<br class="pc-br">
-            RESULT : 디자인 적용 후 전국 3개 지점 프랜차이즈 확장 및 브랜드 통일성 확보.
+            PROBLEM : 경쟁이 치열한 셀프 스튜디오 시장에서 브랜드를 구별할 시각적 아이덴티티 필요.<br class="pc-br">
+            SOLUTION : 스트리트 문화와 항공샷 촬영의 특성을 반영한 ‘Z’ 중심의 워드마크 디자인.<br class="pc-br">
+            RESULT : 제작한 로고가 김포·서울·원주 등 3개 지점의 매장 브랜딩에 적용.
           </p>
         </div>
         <div class="step">
           <h3>디자인 및 제작 실행</h3>
           <p>
             브랜드명 'Z'와 'photozone'을 하나의 유기적인 흐름으로 연결하고,<br class="pc-br">
-            그래피티 스타일의 거친 필체와 날카로운 곡선을 사용하여 독창적인 워드마크를 완성했습니다.<br class="pc-br">
+            그래피티 스타일의 거친 필체와 날카로운 곡선을 사용하여 워드마크를 제작했습니다.<br class="pc-br">
             텍스트의 굵기와 기울기를 조절하여 공간의 입체감과 역동성이 느껴지는 디자인을 최종 도출했습니다.
           </p>
         </div>
         <div class="step">
-          <h3>운영 및 성과 관리</h3>
+          <h3>디자인 적용 결과</h3>
           <p>
-            완성된 로고타이프는 김포, 서울, 원주 등 총 3개 지점의 매장 브랜딩에 실질적으로 적용되었습니다.(26.03 기준)<br class="pc-br">
-            별도의 심볼 없이도 텍스트 디자인만으로 강력한 브랜드 정체성을 구축하여 프랜차이즈 전반의 시각적 통일성을 확보했습니다.<br><br>
+            완성된 로고는 김포·서울·원주 등 3개 지점의 매장 브랜딩에 적용되었습니다. (2026년 3월 기준)<br class="pc-br">
+            별도의 심볼 없이 워드마크만으로 브랜드를 표현하고, 각 지점에서 일관된 시각적 이미지를 유지하도록 디자인했습니다.<br><br>
           </p>
           <h4>Work Scope</h4>
           <p>
-            [Planning] 랜드 컨셉 분석 및 텍스트 기반의 시각 마케팅 전략 수립.<br class="pc-br">
-            [Design] 그래피티 스타일의 로고타이프 및 워드마크 디자인, 시안 제작 및 최종안 확정.<br class="pc-br">
-            [MAnagemnet] 3개 지점 매장 환경 내 디자인 적용 확인 및 브랜드 일관성 유지.
+            [Planning] 브랜드 콘셉트 분석 및 로고 디자인 방향 수립.<br class="pc-br">
+            [Design] 그래피티 스타일 워드마크 디자인, 시안 제작 및 최종안 확정.<br class="pc-br">
+            [Application] 김포·서울·원주 3개 지점 매장 브랜딩에 로고 적용.
           </p>
         </div>
         <div class="project-hover-caption"><span class="caption-text"></span></div>
@@ -323,42 +355,43 @@
       <div class="project-image-area">
         <div class="media">
           <div class="frame">
-            <img class="media-img" src="images/p3/001.jpg" data-caption="'역동적인 곡선과 거친 필체를 결합한 브랜드 최종 워드마크 디자인">
+            <img class="media-img" src="images/p3/001.jpg" data-caption="역동적인 곡선과 거친 필체를 결합한 브랜드 최종 워드마크 디자인" alt="역동적인 곡선과 거친 필체를 결합한 브랜드 최종 워드마크 디자인" decoding="async">
           </div>
         </div>
         <div class="media">
           <div class="frame">
-            <img class="media-img" src="images/p3/002.jpg" data-caption="로고 기획 과정">
+            <img class="media-img" src="images/p3/002.jpg" data-caption="로고 기획 과정" alt="로고 기획 과정" decoding="async">
           </div>
         </div>
         <div class="media">
           <div class="frame">
-            <img class="media-img" src="images/p3/003.jpg" data-caption="브랜드 최종 확정 워드마크 디자인 시안">
+            <img class="media-img" src="images/p3/003.jpg" data-caption="브랜드 최종 확정 워드마크 디자인 시안" alt="브랜드 최종 확정 워드마크 디자인 시안" decoding="async">
           </div>
         </div>
         <div class="media">
           <div class="frame">
-            <img class="media-img" src="images/p3/004.jpg" data-caption="최종 로고를 반영한 'Z포토존' 매장(사진 김포 구래점)">
+            <img class="media-img" src="images/p3/004.jpg" data-caption="최종 로고를 반영한 'Z포토존' 매장(사진 김포 구래점)" alt="최종 로고를 반영한 'Z포토존' 매장(사진 김포 구래점)" decoding="async">
           </div>
         </div>
       </div>
       <div class="project-divider"></div>
     </section>
 
-    <!-- PROJECT 04 -->
+    
     <section class="scene project-sticky">
 
       <div class="project-text-area">
         <div class="step">
           <h3>프로젝트 소개</h3>
           <p>
-            개인 사업체 '비스포크'를 설립 및 운영하며, 단체 및 개인 고객을 대상으로<br class="pc-br">
-            자수 디자인을 적용한 의류 제작 서비스를 총괄 제공하였습니다.<br><br>
-            <a href="http://inglyki2.cafe24.com/" class="portfolio-link" target="_blank">
-              ▶▶▶ 단체복 전문 - '비스포크' 보러가기
+            개인 의류 자수 브랜드 '비스포크'를 운영하며, 단체 및 개인 고객을 위한<br class="pc-br">
+            맞춤 의류의 기획·디자인·제작부터 온라인 판매까지 직접 수행했습니다.<br><br>
+            <a href="https://inglyki2.cafe24.com/" class="portfolio-link" target="_blank" rel="noopener noreferrer">
+              ▶▶▶ UTOO 쇼핑몰 보기 (구 비스포크)
             </a><br>
 
             <span class="site-notice">
+              ‘비스포크’로 시작한 맞춤 자수 의류 사업은 이후 상호와 쇼핑몰명을 ‘UTOO’로 변경하여 운영했습니다.<br>
               (해당 사이트는 2017년 사업 종료 이후 업데이트가 이루어지지 않았습니다.)
             </span>
           </p>
@@ -366,16 +399,16 @@
         <div class="step">
           <h3>기획 및 전략 수립</h3>
           <p>
-            의류 원단 수급부터 완제품 납품에 이르는 전체 제조 공정을 직접 설계했습니다.<br class="pc-br">
-            고객의 니즈를 분석하여 자수 디자인의 상업적 가치를 높이고,<br class="pc-br">
-            OEM 생산 과정에서의 실무 조율을 통해 제작 효율 및 납품 기일을 체계적으로 관리했습니다.
+            의류 원단 수급부터 자수 제작, 완제품 납품까지 전체 제작 과정을 설계하고 운영했습니다.<br class="pc-br">
+            고객 요구사항을 반영해 디자인을 기획하고,<br class="pc-br">
+            OEM 생산 일정과 납품 과정을 조율했습니다.
           </p>
         </div>
         <div class="step">
           <h3>디자인 및 제작 실행</h3>
           <p>
-            Wilcom 프로그램을 활용하여 정교한 자수 데이터를 설계하고,<br class="pc-br">
-            디지털 자수 기기를 직접 가동하여 디자인의 완성도를 높였습니다.<br class="pc-br">
+            Wilcom 프로그램을 활용해 자수 데이터를 설계하고,<br class="pc-br">
+            디지털 자수 기기를 직접 운용했습니다.<br class="pc-br">
             또한, Cafe24 기반의 자사 쇼핑몰 UI 디자인과 웹 구축을 직접 수행했으며,<br class="pc-br">
             제품 홍보를 위한 스튜디오 연출 촬영까지 전담하여 브랜드 비주얼을 완성했습니다.
           </p>
@@ -383,9 +416,9 @@
         <div class="step">
           <h3>운영 및 성과 관리</h3>
           <p>
-            자사몰을 통한 온라인 주문·제작 시스템을 구축하여 비즈니스의 전 과정을 독립적으로 운영했습니다.<br class="pc-br">
-            신규 거래처 발굴과 체계적인 고객 관리를 통해 실질적인 매출을 창출했으며,<br class="pc-br">
-            제품 납품 후 높은 고객 만족도를 이끌어내는 등 사업 운영 실무 역량을 입증했습니다.<br><br>
+            Cafe24 자사몰을 구축하고 온라인 주문부터 제작, 고객 응대 및 납품까지<br class="pc-br">
+            사업 운영 전반을 직접 관리했습니다.<br class="pc-br">
+            또한 신규 거래처 발굴과 고객 관리를 통해 맞춤 의류 제작 및 판매 업무를 수행했습니다.<br><br>
           </p>
           <h4>Work Scope</h4>
           <p>
@@ -400,28 +433,28 @@
       <div class="project-image-area">
         <div class="media">
           <div class="frame">
-            <img class="media-img" src="images/p4/001.jpg" data-caption="커스텀 자수 브랜드 '비스포크' 자사몰 구축 및 운영">
+            <img class="media-img" src="images/p4/001.jpg" data-caption="커스텀 자수 브랜드 '비스포크' 자사몰 구축 및 운영" alt="커스텀 자수 브랜드 '비스포크' 자사몰 구축 및 운영" decoding="async">
           </div>
         </div>
         <div class="media">
           <div class="frame">
-            <img class="media-img" src="images/p4/002_01.jpg" data-caption="디지털 자수 공정을 통한 고품질 커스텀 의류 직접 제작 실행">
-            <img class="media-img" src="images/p4/002_02.jpg" data-caption="완제품의 매력을 극대화하기 위한 브랜드 연출 및 제품 스튜디오 촬영">
-            <img class="media-img" src="images/p4/006_01.jpg" data-caption="단체 고객 대상 커스텀 자수 의류 제작 및 성공적인 납품 사례 피드백(패딩)">
-            <img class="media-img" src="images/p4/006_02.jpg" data-caption="단체 고객 대상 커스텀 자수 의류 제작 및 성공적인 납품 사례 피드백(후디)">
+            <img class="media-img" src="images/p4/002_01.jpg" data-caption="디지털 자수 기기를 활용한 커스텀 의류 제작" alt="디지털 자수 기기를 활용한 커스텀 의류 제작" decoding="async">
+            <img class="media-img" src="images/p4/002_02.jpg" data-caption="브랜드 제품 연출 및 스튜디오 촬영" alt="브랜드 제품 연출 및 스튜디오 촬영" decoding="async">
+            <img class="media-img" src="images/p4/006_01.jpg" data-caption="단체 고객 맞춤 자수 의류 제작 및 납품 사례(패딩)" alt="단체 고객 맞춤 자수 의류 제작 및 납품 사례(패딩)" decoding="async">
+            <img class="media-img" src="images/p4/006_02.jpg" data-caption="단체 고객 맞춤 자수 의류 제작 및 납품 사례(후디)" alt="단체 고객 맞춤 자수 의류 제작 및 납품 사례(후디)" decoding="async">
           </div>
         </div>
         <div class="media">
           <div class="frame">
-            <img class="media-img" src="images/p4/004.jpg" data-caption="Wilcom 프로그램을 활용한 정교한 커스텀 자수 데이터(펀칭) 설계">
+            <img class="media-img" src="images/p4/004.jpg" data-caption="Wilcom을 활용한 커스텀 자수 데이터(펀칭) 설계" alt="Wilcom을 활용한 커스텀 자수 데이터(펀칭) 설계" decoding="async">
           </div>
         </div>
         <div class="media">
           <div class="frame">
-            <img class="media-img" src="images/p4/005_01.jpg" data-caption="완제품 및 모델 연출 룩북 촬영 원본_01">
-            <img class="media-img" src="images/p4/005_02.jpg" data-caption="완제품 및 모델 연출 룩북 촬영 원본_02">
-            <img class="media-img" src="images/p4/005_03.jpg" data-caption="완제품 및 모델 연출 룩북 촬영 원본_03">
-            <img class="media-img" src="images/p4/005_04.jpg" data-caption="완제품 및 모델 연출 룩북 촬영 원본_04">
+            <img class="media-img" src="images/p4/005_01.jpg" data-caption="완제품 및 모델 연출 룩북 촬영" alt="완제품 및 모델 연출 룩북 촬영" decoding="async">
+            <img class="media-img" src="images/p4/005_02.jpg" data-caption="완제품 및 모델 연출 룩북 촬영" alt="완제품 및 모델 연출 룩북 촬영" decoding="async">
+            <img class="media-img" src="images/p4/005_03.jpg" data-caption="완제품 및 모델 연출 룩북 촬영" alt="완제품 및 모델 연출 룩북 촬영" decoding="async">
+            <img class="media-img" src="images/p4/005_04.jpg" data-caption="완제품 및 모델 연출 룩북 촬영" alt="완제품 및 모델 연출 룩북 촬영" decoding="async">
           </div>
         </div>
       </div>
@@ -430,32 +463,34 @@
 
     <div id="contactTrigger" class="scene"></div>
 
-    <!-- CONTACT TAKEOVER -->
+    
+    </main>
+
     <div class="footer-takeover" id="contactTakeover">
 
-      <!-- 상단 경고 라인 -->
-      <!-- 원형 텍스트 링 (반시계 회전) -->
+      
+      
       <div class="warning-line warning-top">
         <svg class="orbit-svg" viewBox="0 0 380 380" aria-hidden="true">
           <defs>
-            <!-- 안쪽 링 -->
+            
             <path id="orbitInner" d="M190,190 m-140,0 a140,140 0 1,1 280,0 a140,140 0 1,1 -280,0" />
 
-            <!-- 바깥 링 -->
+            
             <path id="orbitOuter" d="M190,190 m-175,0 a175,175 0 1,1 350,0 a175,175 0 1,1 -350,0" />
           </defs>
 
-          <!-- OUTER RING (시계 방향) -->
+          
           <text class="orbit-text outer-ring">
             <textPath href="#orbitOuter" startOffset="0%">
-              ⚠ 장기 무사고 운전 경력 보유 • ⚠ 하이트진로 인증 소맥 제조 자격증 보유 • ⚠ 초단타 매매 기술 보유 • ⚠ 삼성보다 '비스포크'를 먼저 사용한 선구자 • ⚠ 추가중
+              ⚠ 장기 무사고 운전 경력 보유 • ⚠ 하이트진로 인증 소맥 제조 자격증 보유 • ⚠ 삼성보다 '비스포크'를 먼저 사용한 선구자
             </textPath>
           </text>
 
-          <!-- INNER RING (반시계 방향) -->
+          
           <text class="orbit-text inner-ring">
             <textPath href="#orbitInner" startOffset="0%">
-              ⚠ 해외 14개국 여행 경험, 자칭 생존 전문가 • ⚠ 유튜브·틱톡 합산 구독자 약 880명 보유 (26.05 기준) • ⚠ 헌혈 70회 이상, 마음씨 좋은 헌혈인 • ⚠ 추가중
+              ⚠ 해외 14개국 여행 경험, 자칭 생존 전문가 • ⚠ 유튜브·틱톡 합산 구독자 약 1,100명 보유 (2026년 10월 기준) • ⚠ 헌혈 70회 이상, 마음씨 좋은 헌혈인
             </textPath>
           </text>
 
@@ -463,15 +498,14 @@
       </div>
 
 
-      <!-- 중앙 핵심 -->
+      
       <div class="contact-center">
         <h2>CONTACT</h2>
         <p class="contact-email">inglyki2@gmail.com</p>
         <p class="portfolio-disclaimer">
-          본 포트폴리오는 직접 기획·디자인·개발하였으며,<br>
-          일부 개발 과정에서 AI 도구를 보조적으로 활용했습니다.<br>
-          본 포트폴리오의 콘텐츠 및 디자인은 채용 검토 목적으로만 제공되며,<br>
-          무단 복제 및 배포를 금합니다.
+          <span class="disclaimer-sentence">본 포트폴리오는 기획·디자인·웹 구현을 주도해 제작했습니다.</span>
+          <span class="disclaimer-sentence">콘텐츠와 디자인은 채용 검토 목적으로만 제공되며,</span>
+          <span class="disclaimer-sentence">무단 복제 및 배포를 금합니다.</span>
         </p>
       </div>
 
@@ -486,10 +520,65 @@
         <button class="img-modal-close">✕</button>
 
         <div class="img-modal-body">
-          <!-- 여기에 이미지들이 세로로 들어감 -->
+          
         </div>
       </div>
     </div>
+
+    
+
+    <script>
+      (() => {
+        if (!window.matchMedia("(max-width: 768px)").matches) return;
+        const viewer = document.querySelector("#hero spline-viewer");
+        if (!viewer) return;
+
+        const canvas = document.createElement("canvas");
+        canvas.id = "spline-runtime-mobile";
+        canvas.style.cssText = "display:block;width:100%;height:100%;touch-action:pan-y;";
+        viewer.replaceWith(canvas);
+      })();
+    </script>
+
+    <script type="module">
+      if (window.matchMedia("(max-width: 768px)").matches) {
+        const canvas = document.getElementById("spline-runtime-mobile");
+        const hero = document.getElementById("hero");
+        const loader = document.querySelector("#hero .hero-loader");
+
+        if (canvas && hero) {
+          try {
+
+            const { Application } = await import("https://unpkg.com/@splinetool/runtime@1.12.96/build/runtime.js");
+            const app = new Application(canvas, { renderMode: "auto" });
+            await app.load("https://prod.spline.design/EekrAXUFLZrNigg0/scene.splinecode");
+            loader?.classList.add("hidden");
+
+            let paused = false;
+            const setPaused = (shouldPause) => {
+              if (shouldPause === paused) return;
+              paused = shouldPause;
+
+              app.renderMode = paused ? "manual" : "auto";
+              if (!paused) app.requestRender();
+            };
+
+            const visibility = new IntersectionObserver(([entry]) => {
+              setPaused(!entry.isIntersecting);
+            }, { threshold: 0.01 });
+            visibility.observe(hero);
+            setPaused(hero.getBoundingClientRect().bottom <= 0);
+          } catch (error) {
+            console.error("Mobile Spline runtime failed; reverting to viewer.", error);
+
+            const fallback = document.createElement("spline-viewer");
+            fallback.setAttribute("url", "https://prod.spline.design/EekrAXUFLZrNigg0/scene.splinecode");
+            canvas.replaceWith(fallback);
+            loader?.classList.add("hidden");
+          }
+        }
+      }
+    </script>
 
     <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.41/build/spline-viewer.js"></script>
     <script src="assets/js/utils.js"></script>
@@ -497,7 +586,6 @@
     <script src="assets/js/modal.js"></script>
     <script src="assets/js/hero.js"></script>
     <script src="assets/js/scroll.js"></script>
-    <script src="assets/js/main.js"></script>
 
 </body>
 

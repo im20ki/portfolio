@@ -1,6 +1,6 @@
-/* ==================================================
-   1. RESET / BASE
-================================================== */
+
+
+
 
 * {
   margin: 0;
@@ -20,9 +20,9 @@ body {
   overflow-x: hidden;
 }
 
-/* ==================================================
-   2. UTILITIES
-================================================== */
+
+
+
 
 .pc-only {
   display: inline;
@@ -32,9 +32,9 @@ body {
   display: none;
 }
 
-/* ==================================================
-   3. STATE (GLOBAL)
-================================================== */
+
+
+
 
 body.contact-open .site-header {
   z-index: 300;
@@ -44,9 +44,9 @@ body.contact-open .site-header .logo {
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* ==================================================
-   4. HEADER / NAV
-================================================== */
+
+
+
 
 .site-header {
   position: fixed;
@@ -66,7 +66,7 @@ body.contact-open .site-header .logo {
   cursor: pointer;
 }
 
-/* NAV */
+
 
 .project-nav {
   display: flex;
@@ -115,9 +115,9 @@ body.contact-open .site-header .logo {
   opacity: 1;
 }
 
-/* ==================================================
-   5. HERO
-================================================== */
+
+
+
 
 #hero {
   position: relative;
@@ -149,7 +149,7 @@ body.contact-open .site-header .logo {
   z-index: 2;
 }
 
-/* loader */
+
 
 .hero-loader {
   position: absolute;
@@ -173,7 +173,7 @@ body.contact-open .site-header .logo {
   pointer-events: none;
 }
 
-/* hero UI */
+
 
 .hero-content.cyber-ui {
   position: absolute;
@@ -240,9 +240,9 @@ body.contact-open .site-header .logo {
   text-transform: uppercase;
 }
 
-/* ==================================================
-   6. ABOUT
-================================================== */
+
+
+
 
 #about h2 {
   font-size: 2rem;
@@ -277,28 +277,37 @@ body.contact-open .site-header .logo {
   letter-spacing: 0.04em;
 }
 
-.skill-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
 }
 
-.skill-list li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.skill-group {
+  min-width: 0;
 }
 
-.skill-list i {
-  width: 24px;
-  text-align: center;
-  flex-shrink: 0;
+.skill-group h4 {
+  margin-bottom: 6px;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: 0.085em;
+  color: #6b7280;
 }
 
-/* ==================================================
-   7. CONTACT
-================================================== */
+.skill-group p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #222;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+
+
+
 
 .footer-takeover {
   position: fixed;
@@ -326,26 +335,53 @@ body.contact-open .site-header .logo {
   pointer-events: auto;
 }
 
-.contact-email {
-  font-size: 0.95rem;
+.contact-center {
+  position: relative;
+  z-index: 2;
+  width: min(78vw, 380px);
+  text-align: center;
+}
+
+.contact-center h2 {
+  font-size: clamp(22px, 2.5vw, 30px);
   letter-spacing: 0.08em;
-  color: rgba(255,255,255,0.85);
-  margin-top: 12px;
-  margin-bottom: 20px;
+  line-height: 1.12;
+}
+
+.contact-email {
+  font-size: clamp(12px, 1.25vw, 15px);
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 6px;
+  margin-bottom: 0;
+  line-height: 1.35;
   user-select: text;
 }
 
 .portfolio-disclaimer {
-  margin-top: 28px;
-  font-size: 0.85rem;
-  letter-spacing: 0.03em;
-  color: rgba(255, 255, 255, 0.45);
+  width: 100%;
+  max-width: min(330px, 35vw);
+  margin: 18px auto 0;
+  font-size: clamp(12px, 1.06vw, 14px);
+  letter-spacing: -0.025em;
+  color: rgba(255, 255, 255, 0.72);
   line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
-/* ==================================================
-   8. UI EFFECTS (ORBIT / ANIMATION)
-================================================== */
+.disclaimer-sentence {
+  display: block;
+}
+
+.disclaimer-sentence + .disclaimer-sentence {
+  margin-top: 5px;
+}
+
+
+
+
 
 .warning-line {
   position: absolute;
@@ -391,9 +427,9 @@ body.contact-open .site-header .logo {
   to { transform: rotate(360deg); }
 }
 
-/* ==================================================
-   9. SCROLL REVEAL
-================================================== */
+
+
+
 
 .reveal {
   opacity: 0;

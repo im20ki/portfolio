@@ -1,21 +1,34 @@
-/* =========================
-   1. DOM CACHE
-========================= */
+
+
+
 
 const logo = document.querySelector(".logo");
 
 const contactTakeover = document.getElementById("contactTakeover");
 const contactTrigger = document.getElementById("contactTrigger");
 
-/* =========================
-   2. WHEEL CONTROL (PC ONLY)
-========================= */
 
-if (!isMobile()) {
+
+
+
+{
 
     window.addEventListener(
         "wheel",
         (e) => {
+
+
+            if (isMobile() || e.ctrlKey) return;
+
+
+            if ((modal && modal.classList.contains("active")) ||
+                document.querySelector(".video-modal.active")) {
+                e.preventDefault();
+                return;
+            }
+
+
+            if (Math.abs(e.deltaY) < 30) return;
 
             if (!firstWheelFixDone) {
                 const idx = getCurrentSceneIndex();
@@ -24,17 +37,10 @@ if (!isMobile()) {
                 firstWheelFixDone = true;
             }
 
-            if (modal && modal.classList.contains("active")) return;
-
-            const activeVideoModal = document.querySelector(".video-modal.active");
-            if (activeVideoModal) return;
-
             if (currentAnimation) {
                 e.preventDefault();
                 return;
             }
-
-            if (Math.abs(e.deltaY) < 30) return;
 
             const currentSceneIndex = getCurrentSceneIndex();
             const currentScene = scenes[currentSceneIndex];
@@ -124,9 +130,9 @@ if (!isMobile()) {
     );
 }
 
-/* =========================
-   3. LOGO → TOP
-========================= */
+
+
+
 
 if (logo) {
     logo.addEventListener("click", () => {
@@ -135,9 +141,9 @@ if (logo) {
     });
 }
 
-/* =========================
-   4. CONTACT TAKEOVER
-========================= */
+
+
+
 
 function handleContactTakeover() {
 
@@ -167,11 +173,13 @@ function handleContactTakeover() {
     }
 }
 
-window.addEventListener("scroll", handleContactTakeover);
+window.addEventListener("scroll", handleContactTakeover, { passive: true });
 
-/* =========================
-   5. MOBILE HEADER STATE
-========================= */
+window.addEventListener("resize", handleContactTakeover);
+
+
+
+
 
 function handleMobileHeader() {
 
@@ -190,8 +198,9 @@ function handleMobileHeader() {
 window.addEventListener("scroll", handleMobileHeader);
 window.addEventListener("resize", handleMobileHeader);
 
-/* =========================
-   6. INIT
-========================= */
+
+
+
 
 handleMobileHeader();
+handleContactTakeover();

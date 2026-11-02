@@ -1,6 +1,6 @@
-/* =========================
-   1. DOM & DATA
-========================= */
+
+
+
 
 const projectSections = document.querySelectorAll(".project-sticky");
 
@@ -30,13 +30,14 @@ const projects = Array.from(projectSections).map((section, projectIndex) => ({
     isTransitioning: false,
 }));
 
-/* =========================
-   2. PROJECT CORE
-========================= */
+
+
+
 
 function updateProjectView(project) {
 
     project.isTransitioning = true;
+    clearTimeout(project.transitionTimer);
 
     project.media.forEach((el, i) => {
         el.classList.toggle("active", i === project.stepIndex);
@@ -75,7 +76,7 @@ function updateProjectView(project) {
         captionBox.classList.add("active");
     }
 
-    setTimeout(() => {
+    project.transitionTimer = setTimeout(() => {
         project.isTransitioning = false;
     }, 450);
 }
@@ -84,9 +85,9 @@ if (!isMobile()) {
     projects.forEach(updateProjectView);
 }
 
-/* =========================
-   3. PROJECT NAV
-========================= */
+
+
+
 
 const projectNavButtons = document.querySelectorAll(".project-nav button");
 
@@ -115,7 +116,33 @@ projectNavButtons.forEach((btn) => {
     });
 });
 
+
+let mobileNavFrame = null;
+let lastMobileNavIndex = null;
+
 function updateProjectNavOnScroll() {
+    if (isMobile()) {
+        if (mobileNavFrame !== null) return;
+
+        mobileNavFrame = requestAnimationFrame(() => {
+            mobileNavFrame = null;
+            const 기준선 = window.scrollY + window.innerHeight * 0.5;
+            let activeIndex = -1;
+
+
+            projectSections.forEach((section, index) => {
+                const top = section.offsetTop;
+                const bottom = top + section.offsetHeight;
+                if (기준선 >= top && 기준선 < bottom) activeIndex = index;
+            });
+
+            if (activeIndex !== lastMobileNavIndex) {
+                lastMobileNavIndex = activeIndex;
+                setActiveProjectNav(activeIndex);
+            }
+        });
+        return;
+    }
 
     const 기준선 = window.scrollY + window.innerHeight * 0.5;
 
@@ -134,9 +161,9 @@ function updateProjectNavOnScroll() {
 window.addEventListener("scroll", updateProjectNavOnScroll);
 updateProjectNavOnScroll();
 
-/* =========================
-   4. CAPTION (PC HOVER)
-========================= */
+
+
+
 
 if (!isMobile()) {
 
@@ -172,9 +199,9 @@ if (!isMobile()) {
     });
 }
 
-/* =========================
-   5. MOBILE CAPTION CORE
-========================= */
+
+
+
 
 function getMediaCaptionTargets(media) {
     if (!media) return [];
@@ -204,9 +231,9 @@ function updateMobileProjectCaption(section, media) {
     captionBox.classList.toggle("active", Boolean(text));
 }
 
-/* =========================
-   6. MOBILE ACTIVE MEDIA
-========================= */
+
+
+
 
 function updateMobileProjectActiveMedia(section) {
     if (!isMobile() || !section) return;
@@ -239,9 +266,9 @@ function updateMobileProjectActiveMedia(section) {
     updateMobileProjectCaption(section, activeMedia);
 }
 
-/* =========================
-   7. MOBILE CAPTION SETUP
-========================= */
+
+
+
 
 function setupMobileProjectCaptions() {
     if (!isMobile()) return;
@@ -283,9 +310,9 @@ function setupMobileProjectCaptions() {
     });
 }
 
-/* =========================
-   8. MOBILE VERTICAL SLIDER
-========================= */
+
+
+
 
 function setupMobileVerticalSliders() {
     if (!isMobile()) return;
@@ -381,7 +408,10 @@ function setupMobileVerticalSliders() {
 
             let index = 0;
             let startY = 0;
+            let startX = 0;
             let deltaY = 0;
+            let isVerticalGesture = false;
+            let gestureDirection = null;
             let rafId = null;
 
             function applyTransform(offsetPercent = 0) {
@@ -407,7 +437,10 @@ function setupMobileVerticalSliders() {
 
             frame.addEventListener("touchstart", (e) => {
                 startY = e.touches[0].clientY;
+                startX = e.touches[0].clientX;
                 deltaY = 0;
+                isVerticalGesture = false;
+                gestureDirection = null;
                 track.style.transition = "none";
             }, { passive: true });
 
@@ -415,9 +448,17 @@ function setupMobileVerticalSliders() {
 
                 if (!e.touches?.length) return;
 
+                const deltaX = e.touches[0].clientX - startX;
                 deltaY = e.touches[0].clientY - startY;
 
-                if (Math.abs(deltaY) > 6 && e.cancelable) {
+
+                if (!gestureDirection && Math.max(Math.abs(deltaX), Math.abs(deltaY)) > 6) {
+                    gestureDirection = Math.abs(deltaX) > Math.abs(deltaY) ? "horizontal" : "vertical";
+                }
+                if (gestureDirection !== "vertical") return;
+                isVerticalGesture = true;
+
+                if (isVerticalGesture && e.cancelable) {
                     e.preventDefault();
                 }
 
@@ -432,6 +473,12 @@ function setupMobileVerticalSliders() {
 
             }, { passive: false });
 
+            frame.addEventListener("touchcancel", () => {
+                if (rafId) cancelAnimationFrame(rafId);
+                deltaY = 0;
+                update();
+            });
+
             frame.addEventListener("touchend", () => {
 
                 if (rafId) cancelAnimationFrame(rafId);
@@ -440,8 +487,8 @@ function setupMobileVerticalSliders() {
                 const ratio = Math.abs(deltaY) / height;
                 const thresholdRatio = 0.18;
 
-                if (deltaY < 0 && ratio > thresholdRatio && index < images.length - 1) index++;
-                if (deltaY > 0 && ratio > thresholdRatio && index > 0) index--;
+                if (isVerticalGesture && deltaY < 0 && ratio > thresholdRatio && index < images.length - 1) index++;
+                if (isVerticalGesture && deltaY > 0 && ratio > thresholdRatio && index > 0) index--;
 
                 update();
             });
@@ -454,9 +501,9 @@ function setupMobileVerticalSliders() {
     });
 }
 
-/* =========================
-   9. YOUTUBE UTIL
-========================= */
+
+
+
 
 function getYoutubeIdFromSrc(src = "") {
     const match = src.match(/embed\/([^?&"/]+)/);
@@ -465,9 +512,9 @@ function getYoutubeIdFromSrc(src = "") {
 
 window.getYoutubeIdFromSrc = getYoutubeIdFromSrc;
 
-/* =========================
-   10. YOUTUBE OVERLAY (PC)
-========================= */
+
+
+
 
 function buildPcYoutubeThumbOverlays() {
     if (isMobile()) return;
@@ -504,9 +551,9 @@ if (!isMobile()) {
     buildPcYoutubeThumbOverlays();
 }
 
-/* =========================
-   11. INIT
-========================= */
+
+
+
 
 document.addEventListener("DOMContentLoaded", () => {
     setupMobileVerticalSliders();

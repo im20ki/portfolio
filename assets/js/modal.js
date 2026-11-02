@@ -1,6 +1,6 @@
-/* =========================
-   1. DOM CACHE
-========================= */
+
+
+
 
 const modal = document.getElementById("imageModal");
 const modalBody = document.querySelector(".img-modal-body");
@@ -8,9 +8,9 @@ const modalDim = document.querySelector(".img-modal-dim");
 const modalClose = document.querySelector(".img-modal-close");
 const modalContent = document.querySelector(".img-modal-content");
 
-/* =========================
-   2. STATE
-========================= */
+
+
+
 
 let videoModal = null;
 let videoModalDim = null;
@@ -19,9 +19,9 @@ let videoModalBody = null;
 
 let mobileModalTarget = null;
 
-/* =========================
-   3. BASE EVENT (SCROLL BLOCK)
-========================= */
+
+
+
 
 if (modalContent) {
   modalContent.addEventListener(
@@ -33,9 +33,9 @@ if (modalContent) {
   );
 }
 
-/* =========================
-   4. IMAGE MODAL
-========================= */
+
+
+
 
 function openImageModal(clickedImg) {
   if (!modal || !modalBody) return;
@@ -88,6 +88,7 @@ function openImageModal(clickedImg) {
   }
 
   modal.classList.add("active");
+  document.body.dataset.previousOverflow = document.body.style.overflow;
   document.body.style.overflow = "hidden";
 
   if (isMobile() && modalContent && mobileModalTarget) {
@@ -101,10 +102,11 @@ function openImageModal(clickedImg) {
 }
 
 function closeImageModal() {
-  if (!modal) return;
+  if (!modal || !modal.classList.contains("active")) return;
 
   modal.classList.remove("active");
-  document.body.style.overflow = "";
+  document.body.style.overflow = document.body.dataset.previousOverflow || "";
+  delete document.body.dataset.previousOverflow;
   mobileModalTarget = null;
 
   if (modalContent) {
@@ -112,9 +114,9 @@ function closeImageModal() {
   }
 }
 
-/* =========================
-   5. VIDEO MODAL
-========================= */
+
+
+
 
 function ensureVideoModal() {
   if (videoModal) return;
@@ -163,20 +165,22 @@ function openVideoModal(videoId) {
   `;
 
   videoModal.classList.add("active");
+  document.body.dataset.previousVideoOverflow = document.body.style.overflow;
   document.body.style.overflow = "hidden";
 }
 
 function closeVideoModal() {
-  if (!videoModal || !videoModalBody) return;
+  if (!videoModal || !videoModalBody || !videoModal.classList.contains("active")) return;
 
   videoModal.classList.remove("active");
   videoModalBody.innerHTML = "";
-  document.body.style.overflow = "";
+  document.body.style.overflow = document.body.dataset.previousVideoOverflow || "";
+  delete document.body.dataset.previousVideoOverflow;
 }
 
-/* =========================
-   6. EVENT BINDING
-========================= */
+
+
+
 
 if (modalDim) {
   modalDim.addEventListener("click", closeImageModal);
